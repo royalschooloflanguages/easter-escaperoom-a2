@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Index – Easter Activity</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* Layout original do index */
+  header {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  main {
+    text-align: center;
+    margin-top: 30px;
+  }
+
+  /* Estilo da div da imagem aleatória */
+  #randomImageContainer {
+    background: white;
+    padding: 20px;
+    margin: 30px auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    max-width: 300px;
+    text-align: justify;
+  }
+
+  #randomImageContainer img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  #randomImageContainer p {
+    font-weight: bold; /* texto do índice em negrito */
+    margin-top: 15px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Welcome to the Royal School Easter Escape Room!</h1>
+</header>
+
+<!-- Div para a imagem aleatória + texto do índice -->
+<div id="randomImageContainer">
+  <img src="" alt="Easter Bunny" id="randomBunImg">
+  Your challenge is to complete a series of tasks by solving different types of English exercises. Each door contains a new activity, and only by answering all the questions correctly will you find the key that will open the next door.
+
+Work carefully, read attentively, and think critically — every detail matters. Some tasks will test your vocabulary, others your reading skills, and others your ability to understand context.
+
+Remember:
+
+You must complete each part successfully to move forward.
+
+Check your answers before submitting.
+
+Use logic and teamwork if you are working in pairs or groups.
+
+Your final goal is to escape by completing all the doors and reaching the end of the challenge.
+
+Good luck… and enjoy the game!
+<br><br>
+P.S.: Your teacher might be able to help you finding the first door!<br>
+</div>
+
+<main>
+  <!-- Resto do conteúdo do index permanece inalterado -->
+</main>
+
+<script>
+  // Função para escolher aleatoriamente uma imagem da pasta 'bun'
+  function randomBunImage() {
+    const randomIndex = Math.floor(Math.random() * 5) + 1; // números 1 a 5
+    return `images/bun/${randomIndex}.png`;
+  }
+
+  // Substitui a imagem pelo arquivo aleatório
+  const randomImg = document.getElementById('randomBunImg');
+  if (randomImg) randomImg.src = randomBunImage();
+</script>
+
+</body>
+</html>

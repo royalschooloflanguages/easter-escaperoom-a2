@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Part 3 – Multiple Choice</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    select.inline {
+      width: auto;
+      display: inline-block;
+      margin: 0 5px;
+      padding: 5px;
+      font-size: 14px;
+    }
+
+    .text-block {
+      line-height: 1.6;
+      text-align: justify;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 800px;
+      margin: 20px auto 40px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: none;
+      background-color: #28a745;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    #passwordScreen input,
+    #passwordScreen button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      font-size: 16px;
+      margin: 5px 0;
+    }
+
+    #successContainer {
+      display: none;
+      background: white;
+      max-width: 90%;
+      width: 100%;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    #successContainer img {
+      max-width: 100%;
+      height: auto;
+      max-height: 60vh;
+      margin-bottom: 20px;
+    }
+
+    #successContainer p {
+      font-size: 1rem;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+
+<!-- PASSWORD -->
+<div id="passwordScreen" style="text-align:center; margin-bottom:20px;">
+  <div style="background:white; max-width:600px; margin:20px auto; padding:20px; border-radius:12px; box-shadow:0 8px 25px rgba(0,0,0,0.15);">
+    <img id="passwordBunImg" src="" alt="Easter Bunny" style="max-width:300px; margin-bottom:15px;">
+    <h2>USE THE RIGHT KEY TO OPEN DOOR #04</h2>
+    <input type="password" id="passwordInput" placeholder="KEY">
+    <button onclick="checkPassword()">Enter</button>
+    <p id="error" style="color:red; margin-top:10px;"></p>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div id="content" style="display:none;">
+  <div class="container">
+    <div class="text-block">
+
+      <h1>DOOR #04 – Multiple Choice</h1>
+      <p>Read the text and choose the correct answer (A, B or C).</p>
+
+      <hr>
+
+      <p><strong>A Family Easter</strong><br>
+      Last year, my family decided to spend Easter in the countryside in the United Kingdom. We stayed in a small village near some beautiful hills. On Easter Sunday morning, my parents hid chocolate eggs in the garden. My sister and I ran outside with baskets to find them. It was exciting because some eggs were hidden behind trees and under flowers. Later, we visited a local farm. The farmer showed us baby lambs that were only a few days old. In the afternoon, we had a big meal together. It was one of the happiest Easters I can remember.</p>
+
+      <hr>
+
+      <p>11. The family spent Easter
+        <select id="q11" class="inline">
+          <option value="">_____</option>
+          <option>A at the beach</option>
+          <option>B in a village</option>
+          <option>C in a city hotel</option>
+        </select>
+      </p>
+
+      <p>12. The children looked for
+        <select id="q12" class="inline">
+          <option value="">_____</option>
+          <option>A flowers</option>
+          <option>B animals</option>
+          <option>C chocolate eggs</option>
+        </select>
+      </p>
+
+      <p>13. Some eggs were hidden
+        <select id="q13" class="inline">
+          <option value="">_____</option>
+          <option>A inside the house</option>
+          <option>B near trees</option>
+          <option>C at the farm</option>
+        </select>
+      </p>
+
+      <p>14. The family visited
+        <select id="q14" class="inline">
+          <option value="">_____</option>
+          <option>A a zoo</option>
+          <option>B a farm</option>
+          <option>C a market</option>
+        </select>
+      </p>
+
+      <p>15. The writer felt
+        <select id="q15" class="inline">
+          <option value="">_____</option>
+          <option>A bored</option>
+          <option>B tired</option>
+          <option>C happy</option>
+        </select>
+      </p>
+
+      <button onclick="checkAnswers()">Submit Answers</button>
+
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div id="successContainer">
+  <img src="" id="successImg">
+  <p id="successText"></p>
+</div>
+
+<script>
+  // PASSWORD IMAGE
+  const bunImagesPassword = ["20.png","21.png","22.png","23.png","24.png","25.png","26.png","27.png","28.png","29.png"];
+  document.getElementById("passwordBunImg").src =
+    "images/bun/" + bunImagesPassword[Math.floor(Math.random()*bunImagesPassword.length)];
+
+  function checkPassword() {
+    const correctPassword = "FLOWER";
+    if (document.getElementById("passwordInput").value === correctPassword) {
+      document.getElementById("passwordScreen").style.display = "none";
+      document.getElementById("content").style.display = "block";
+    } else {
+      document.getElementById("error").textContent = "Incorrect password.";
+    }
+  }
+
+  function checkAnswers() {
+    const answers = {
+      q11: "B in a village",
+      q12: "C chocolate eggs",
+      q13: "B near trees",
+      q14: "B a farm",
+      q15: "C happy"
+    };
+
+    for(let i=11;i<=15;i++){
+      if(!document.getElementById("q"+i).value){
+        alert("Please select an answer for all questions before submitting.");
+        return;
+      }
+    }
+
+    let correct = 0;
+    for(let i=11;i<=15;i++){
+      if(document.getElementById("q"+i).value === answers["q"+i]) correct++;
+    }
+
+    if(correct === 5){
+      document.querySelector('.container').style.display='none';
+
+      const bunImages = ["30.png","31.png","32.png","33.png","34.png","35.png"];
+      document.getElementById("successImg").src =
+        "images/bun/" + bunImages[Math.floor(Math.random()*bunImages.length)];
+
+      document.getElementById("successText").innerHTML =
+        "🎉 Congratulations! You have successfully completed the Easter Escape Room!<br><br>Excellent teamwork, sharp thinking, and great English skills! 🐰🥚";
+
+      document.getElementById("successContainer").style.display='block';
+    } else {
+      document.getElementById("successContainer").style.display='block';
+      document.getElementById("successText").textContent =
+        `You got ${correct} correct and ${5 - correct} wrong.`;
+    }
+  }
+</script>
+
+</body>
+</html>

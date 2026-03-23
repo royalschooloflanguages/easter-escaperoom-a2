@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Part 2 – Matching</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    select.inline {
+      width: auto;
+      display: inline-block;
+      margin: 0 5px;
+      padding: 5px;
+      font-size: 14px;
+    }
+
+    .text-block {
+      line-height: 1.6;
+      text-align: justify;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 800px;
+      margin: 20px auto 40px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    button {
+      margin-top: 20px;
+    }
+
+    #passwordScreen input,
+    #passwordScreen button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      font-size: 16px;
+      margin: 5px 0;
+    }
+
+    #successContainer {
+      display: none;
+      background: white;
+      max-width: 90%;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    #successContainer img {
+      max-width: 100%;
+      height: auto;
+      max-height: 60vh;
+      margin-bottom: 20px;
+    }
+
+    #topBar {
+      width: 100%;
+      background-color: #FFD700;
+      text-align: center;
+      padding: 15px 0;
+      font-weight: bold;
+      font-size: 18px;
+      color: black;
+      margin-top: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+<div id="passwordScreen" style="text-align:center; margin-bottom:20px;">
+  <div style="background:white; max-width:600px; margin:20px auto; padding:20px; border-radius:12px; box-shadow:0 8px 25px rgba(0,0,0,0.15);">
+    
+    <img id="passwordBunImg" src="" alt="Easter Bunny" style="max-width:300px; margin-bottom:15px;">
+
+    <h2>USE THE RIGHT KEY TO OPEN DOOR #02</h2>
+
+    <input type="password" id="passwordInput" placeholder="KEY">
+    <button onclick="checkPassword()">Enter</button>
+    <p id="error" style="color:red; margin-top:10px;"></p>
+  </div>
+</div>
+
+<div id="content" style="display:none;">
+
+<header>
+</header>
+
+<div class="container">
+<div class="text-block">
+
+<div id="exercise">
+  <h1>DOOR #02 – Matching</h1>
+  <p>Read the descriptions of people and the Easter activities. Match each person (6–10) with an activity (A–H).</p>
+
+  <p><strong>People</strong></p>
+  <p>6. Emma wants to decorate Easter eggs.<br>
+    <select id="q6" class="inline">
+      <option value="">activity</option>
+      <option>A Easter football match in the park</option>
+      <option>B Easter egg painting class</option>
+      <option>C Children’s Easter storytelling event</option>
+      <option>D Baking class: Make hot cross buns</option>
+      <option>E Easter Sunday service at York Minster</option>
+      <option>F Visit to a chocolate factory</option>
+      <option>G Spring photography walk</option>
+      <option>H Talk about Easter traditions</option>
+    </select>
+  </p>
+
+  <p>7. Jack likes outdoor sports.<br>
+    <select id="q7" class="inline">
+      <option value="">activity</option>
+      <option>A Easter football match in the park</option>
+      <option>B Easter egg painting class</option>
+      <option>C Children’s Easter storytelling event</option>
+      <option>D Baking class: Make hot cross buns</option>
+      <option>E Easter Sunday service at York Minster</option>
+      <option>F Visit to a chocolate factory</option>
+      <option>G Spring photography walk</option>
+      <option>H Talk about Easter traditions</option>
+    </select>
+  </p>
+
+  <p>8. Mia wants to go to a church service.<br>
+    <select id="q8" class="inline">
+      <option value="">activity</option>
+      <option>A Easter football match in the park</option>
+      <option>B Easter egg painting class</option>
+      <option>C Children’s Easter storytelling event</option>
+      <option>D Baking class: Make hot cross buns</option>
+      <option>E Easter Sunday service at York Minster</option>
+      <option>F Visit to a chocolate factory</option>
+      <option>G Spring photography walk</option>
+      <option>H Talk about Easter traditions</option>
+    </select>
+  </p>
+
+  <p>9. Leo enjoys cooking.<br>
+    <select id="q9" class="inline">
+      <option value="">activity</option>
+      <option>A Easter football match in the park</option>
+      <option>B Easter egg painting class</option>
+      <option>C Children’s Easter storytelling event</option>
+      <option>D Baking class: Make hot cross buns</option>
+      <option>E Easter Sunday service at York Minster</option>
+      <option>F Visit to a chocolate factory</option>
+      <option>G Spring photography walk</option>
+      <option>H Talk about Easter traditions</option>
+    </select>
+  </p>
+
+  <p>10. Sophie is looking for something fun for young children.<br>
+    <select id="q10" class="inline">
+      <option value="">activity</option>
+      <option>A Easter football match in the park</option>
+      <option>B Easter egg painting class</option>
+      <option>C Children’s Easter storytelling event</option>
+      <option>D Baking class: Make hot cross buns</option>
+      <option>E Easter Sunday service at York Minster</option>
+      <option>F Visit to a chocolate factory</option>
+      <option>G Spring photography walk</option>
+      <option>H Talk about Easter traditions</option>
+    </select>
+  </p>
+
+</div>
+
+<button id="submitBtn" onclick="checkAnswers()">Submit Answers</button>
+
+<p id="result" style="margin-top:20px; font-weight:bold;"></p>
+
+</div>
+</div>
+</div>
+
+<div id="successContainer">
+  <img src="" alt="Bunny" id="successImg">
+  <p id="successText" style="font-weight:bold;"></p>
+</div>
+
+<script>
+  const bunImages = [
+    "6.png","7.png","8.png","9.png","10.png",
+    "11.png","12.png","13.png","14.png",
+    "15.png","16.png","17.png","18.png","19.png"
+  ];
+  const randomIndex = Math.floor(Math.random() * bunImages.length);
+  document.getElementById("successImg").src = "images/bun/" + bunImages[randomIndex];
+
+  const bunImagesPassword = ["20.png","21.png","22.png","23.png","24.png","25.png","26.png","27.png","28.png","29.png"];
+  const randomIndexPassword = Math.floor(Math.random() * bunImagesPassword.length);
+  document.getElementById("passwordBunImg").src = "images/bun/" + bunImagesPassword[randomIndexPassword];
+
+  function checkPassword() {
+    const correctPassword = "LILY";
+    const input = document.getElementById("passwordInput").value;
+    if (input === correctPassword) {
+      document.getElementById("passwordScreen").style.display = "none";
+      document.getElementById("content").style.display = "block";
+    } else {
+      document.getElementById("error").textContent = "Incorrect password.";
+    }
+  }
+
+  function checkAnswers() {
+    const answers = {
+      q6: "B Easter egg painting class",
+      q7: "A Easter football match in the park",
+      q8: "E Easter Sunday service at York Minster",
+      q9: "D Baking class: Make hot cross buns",
+      q10: "C Children’s Easter storytelling event"
+    };
+
+    for (let i = 6; i <= 10; i++) {
+      if (!document.getElementById('q' + i).value) {
+        alert("Please select an answer for all questions before submitting.");
+        return;
+      }
+    }
+
+    let correct = 0;
+    for (let i = 6; i <= 10; i++) {
+      if (document.getElementById('q' + i).value === answers['q' + i]) correct++;
+    }
+
+    if (correct === 5) {
+      document.querySelector('.container').style.display = 'none';
+      document.querySelector('header').style.display = 'none';
+
+      document.getElementById("successContainer").style.display = "block";
+      document.getElementById("successText").innerHTML =
+        "Congratulations! You've got all answers right!<br>The key that will open the next door is <strong>TWIG</strong><br><br>The clue to finding the door is:<br><strong>LOREM IPSUM</strong>";
+    } else {
+      document.getElementById('result').textContent =
+        `You got ${correct} correct and ${5 - correct} wrong.`;
+    }
+  }
+</script>
+
+</body>
+</html>

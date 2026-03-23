@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Part 1 – Multiple Choice</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    select.inline {
+      width: auto;
+      display: inline-block;
+      margin: 0 5px;
+      padding: 5px;
+      font-size: 14px;
+    }
+
+    .text-block {
+      line-height: 1.6;
+      text-align: justify;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 800px;
+      margin: 20px auto 40px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    button {
+      margin-top: 20px;
+    }
+
+    #passwordScreen input,
+    #passwordScreen button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      font-size: 16px;
+      margin: 5px 0;
+    }
+
+   #successContainer {
+      display: none;
+      background: white;
+      max-width: 90%;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    #successContainer img {
+      max-width: 100%;
+      height: auto;
+      max-height: 60vh;
+      margin-bottom: 20px;
+    }
+
+    #topBar {
+      width: 100%;
+      background-color: #FFD700;
+      text-align: center;
+      padding: 15px 0;
+      font-weight: bold;
+      font-size: 18px;
+      color: black;
+      margin-top: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+<div id="passwordScreen" style="text-align:center; margin-bottom:20px;">
+  <div style="background:white; max-width:600px; margin:20px auto; padding:20px; border-radius:12px; box-shadow:0 8px 25px rgba(0,0,0,0.15);">
+    
+    <img id="passwordBunImg" src="" alt="Easter Bunny" style="max-width:300px; margin-bottom:15px;">
+
+    <h2>USE THE RIGHT KEY TO OPEN DOOR #01</h2>
+
+    <input type="password" id="passwordInput" placeholder="KEY">
+    <button onclick="checkPassword()">Enter</button>
+    <p id="error" style="color:red; margin-top:10px;"></p>
+  </div>
+</div>
+
+<div id="content" style="display:none;">
+
+<header>
+</header>
+
+<div class="container">
+<div class="text-block">
+
+<div id="exercise">
+  <h1>DOOR #01 – Multiple Choice</h1>
+  <p>Read the notices and messages. Choose the correct answer (A, B or C).</p>
+
+  <p><strong>1. School Notice</strong><br>
+  School closes at 1 p.m. on Friday for the Easter holidays.<br>
+  <select id="q1" class="inline">
+    <option value="">_____</option>
+    <option>A Students finish school early on Friday.</option>
+    <option>B School is closed all day Friday.</option>
+    <option>C School finishes at the usual time.</option>
+  </select></p>
+
+  <p><strong>2. Café Poster</strong><br>
+  Easter Special! Free chocolate egg with every children’s meal this weekend.<br>
+  <select id="q2" class="inline">
+    <option value="">_____</option>
+    <option>A Only adults receive a chocolate egg.</option>
+    <option>B Children get a free egg with their meal.</option>
+    <option>C The chocolate eggs are for sale only.</option>
+  </select></p>
+
+  <p><strong>3. Park Sign</strong><br>
+  Easter Egg Hunt. Meet near the lake at 10 a.m.<br>
+  <select id="q3" class="inline">
+    <option value="">_____</option>
+    <option>A The egg hunt starts at 10 a.m. by the water.</option>
+    <option>B The lake is closed at 10 a.m.</option>
+    <option>C Eggs are hidden in the lake.</option>
+  </select></p>
+
+  <p><strong>4. Text Message</strong><br>
+  Don’t forget to buy hot cross buns before the shop closes!<br>
+  <select id="q4" class="inline">
+    <option value="">_____</option>
+    <option>A The shop has already closed.</option>
+    <option>B Someone needs to buy something soon.</option>
+    <option>C Hot cross buns are free today.</option>
+  </select></p>
+
+  <p><strong>5. Library Email</strong><br>
+  We will reopen on Tuesday after the Easter break.<br>
+  <select id="q5" class="inline">
+    <option value="">_____</option>
+    <option>A The library opens again on Tuesday.</option>
+    <option>B The library is open during Easter.</option>
+    <option>C The library closes on Tuesday.</option>
+  </select></p>
+</div>
+
+<button id="submitBtn" onclick="checkAnswers()">Submit Answers</button>
+
+<p id="result" style="margin-top:20px; font-weight:bold;"></p>
+
+</div>
+</div>
+</div>
+
+<div id="successContainer">
+  <img src="" alt="Bunny" id="successImg">
+  <p id="successText" style="font-weight:bold;"></p>
+</div>
+
+<script>
+  // ✅ IMAGEM FINAL (6 a 19)
+  const bunImages = [
+    "6.png","7.png","8.png","9.png","10.png",
+    "11.png","12.png","13.png","14.png",
+    "15.png","16.png","17.png","18.png","19.png"
+  ];
+  const randomIndex = Math.floor(Math.random() * bunImages.length);
+  document.getElementById("successImg").src = "images/bun/" + bunImages[randomIndex];
+
+  // imagem password (mantida)
+  const bunImagesPassword = ["20.png","21.png","22.png","23.png","24.png","25.png","26.png","27.png","28.png","29.png"];
+  const randomIndexPassword = Math.floor(Math.random() * bunImagesPassword.length);
+  document.getElementById("passwordBunImg").src = "images/bun/" + bunImagesPassword[randomIndexPassword];
+
+  function checkPassword() {
+    const correctPassword = "SKY"; // podes mudar a password se quiseres
+    const input = document.getElementById("passwordInput").value;
+    if (input === correctPassword) {
+      document.getElementById("passwordScreen").style.display = "none";
+      document.getElementById("content").style.display = "block";
+    } else {
+      document.getElementById("error").textContent = "Incorrect password.";
+    }
+  }
+
+  function checkAnswers() {
+    const answers = {
+      q1: "A Students finish school early on Friday.",
+      q2: "B Children get a free egg with their meal.",
+      q3: "A The egg hunt starts at 10 a.m. by the water.",
+      q4: "B Someone needs to buy something soon.",
+      q5: "A The library opens again on Tuesday."
+    };
+
+    for (let i = 1; i <= 5; i++) {
+      if (!document.getElementById('q' + i).value) {
+        alert("Please select an answer for all questions before submitting.");
+        return;
+      }
+    }
+
+    let correct = 0;
+    for (let i = 1; i <= 5; i++) {
+      if (document.getElementById('q' + i).value === answers['q' + i]) correct++;
+    }
+
+    if (correct === 5) {
+      document.querySelector('.container').style.display = 'none';
+      document.querySelector('header').style.display = 'none';
+
+      document.getElementById("successContainer").style.display = "block";
+      document.getElementById("successText").innerHTML =
+        "Congratulations! You've got all answers right!<br>The key that will open the next door is <strong>LILY</strong><br><br>The clue to finding the door is:<br><strong>LOREM IPSUM</strong>";
+    } else {
+      document.getElementById('result').textContent =
+        `You got ${correct} correct and ${5 - correct} wrong.`;
+    }
+  }
+</script>
+
+</body>
+</html>
